@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rural Health Referral System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<a href="#dashboard" class="skip-link">
+    Skip to main content
+</a>
+
+<!-- LOGIN SCREEN -->
+
+
+<div id="loginScreen" class="login-screen">
+
+    <div class="login-card">
+        <div class="logo">🏥</div>
+
+        <h1>Rural Health Referral</h1>
+
+        <p>AI-Supported Rural Health Referral System</p>
+
+        <form id="loginForm">
+
+            <label for="username">Username</label>
+
+            <input
+                id="username"
+                type="text"
+                placeholder="Enter username"
+                required
+            >
+
+            <label for="password">Password</label>
+
+            <input
+                id="password"
+                type="password"
+                placeholder="Enter password"
+                required
+            >
+
+            <label for="role">User Role</label>
+
+            <select id="role" required>
+
+    <option value="healthcare_worker">Healthcare Worker</option>
+
+    <option value="referral_hospital">Referral Hospital</option>
+
+    <option value="administrator">Administrator</option>
+
+</select>
+            <button type="submit">Sign In</button>
+
+        </form>
+
+        <p class="login-note">
+            Academic demonstration system
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN APPLICATION -->
+
+<div id="app" class="app hidden">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            🏥
+
+            <span>
+                Rural Health<br>
+                Referral System
+            </span>
+
+        </div>
+
+        <nav>
+
+            <button data-section="dashboard">
+                📊 Dashboard
+            </button>
+
+            <button data-section="assessment">
+                🩺 Patient Assessment
+            </button>
+
+            <button data-section="hospitals">
+                🏥 Referral Hospitals
+            </button>
+
+            <button data-section="referrals">
+                📄 Create Referral
+            </button>
+
+            <button data-section="hospitalInbox">
+                📥 Hospital Inbox
+            </button>
+
+            <button data-section="tracking">
+                📍 Referral Tracking
+            </button>
+
+            <button data-section="offline">
+                📡 Offline Referrals
+            </button>
+
+            <button data-section="testing">
+                🧪 User Testing
+            </button>
+            <button data-section="manageWorkers" id="manageWorkersNav" class="hidden">
+    👨‍⚕️ Manage Healthcare Workers
+</button>
+        </nav>
+
+        <div class="online">
+            ● System Online
+        </div>
+
+        <button id="logout" class="logout">
+            🚪 Logout
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="content">
+
+        <!-- ACCESSIBILITY PANEL -->
+
+        <div class="accessibility-panel">
+
+            <h2>♿ Accessibility Settings</h2>
+
+            <p>
+                Customize the system to suit your accessibility needs.
+            </p>
+
+            <div class="accessibility-controls">
+
+                <button id="increaseFont">
+                    A+ Increase Text
+                </button>
+
+                <button id="decreaseFont">
+                    A- Decrease Text
+                </button>
+
+                <button id="contrastToggle">
+                    High Contrast
+                </button>
+
+                <button id="speechToggle">
+                    🔊 Read Page
+                </button>
+
+                <button id="stopSpeech">
+                    Stop Audio
+                </button>
+
+                <button id="voiceInput">
+                    🎤 Voice Input
+                </button>
+
+            </div>
+
+            <p id="accessibilityStatus"
+               role="status"
+               aria-live="polite">
+
+                Accessibility tools ready.
+
+            </p>
+
+        </div>
+
+
+        <!-- DASHBOARD -->
+
+        <section id="dashboard" class="section active">
+
+            <h1>Dashboard</h1>
+
+            <p>System overview and patient referral statistics.</p>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <span>👤</span>
+                    <b id="userName">User</b>
+                    <small id="userRole">Healthcare Worker</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>👥</span>
+                    <b id="patientCount">0</b>
+                    <small>Patients Assessed</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>🚨</span>
+                    <b id="highCount">0</b>
+                    <small>High Urgency</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>📄</span>
+                    <b id="referralCount">0</b>
+                    <small>Referrals Created</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>📥</span>
+                    <b id="receivedCount">0</b>
+                    <small>Hospital Referrals</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>📡</span>
+                    <b id="offlineCount">0</b>
+                    <small>Pending Offline</small>
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <h2>Quick Actions</h2>
+
+                <div class="quick">
+
+                    <button data-section="assessment">
+                        Assess Patient
+                    </button>
+
+                    <button data-section="hospitals">
+                        Find Hospital
+                    </button>
+
+                    <button data-section="referrals">
+                        Create Referral
+                    </button>
+
+                    <button data-section="hospitalInbox">
+                        Hospital Inbox
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="card ai-card">
+
+                <span class="tag">AI DECISION SUPPORT</span>
+
+                <h2>AI-Assisted Assessment Flow</h2>
+
+                <div class="flow">
+
+                    <div>
+                        <b>1</b>
+                        <strong>Patient Information</strong>
+                        <p>Enter patient details.</p>
+                    </div>
+
+                    <div>
+                        <b>2</b>
+                        <strong>Clinical Observations</strong>
+                        <p>Record patient observations.</p>
+                    </div>
+
+                    <div>
+                        <b>3</b>
+                        <strong>AI Analysis</strong>
+                        <p>Calculate an urgency recommendation.</p>
+                    </div>
+
+                    <div>
+                        <b>4</b>
+                        <strong>Human Review</strong>
+                        <p>Healthcare worker reviews the recommendation.</p>
+                    </div>
+
+                </div>
+
+                <div class="warning">
+
+                     NOTICE: The urgency scoring is
+                    simulated decision-support logic. It is not
+                    clinically validated and must not replace
+                    professional clinical assessment.
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PATIENT ASSESSMENT -->
+
+        <section id="assessment" class="section">
+
+            <h1>Patient Assessment</h1>
+
+            <p>Capture patient information and clinical observations.</p>
+
+            <form id="assessmentForm" class="card">
+
+                <h2>Patient Information</h2>
+
+                <label for="patientId">Patient ID</label>
+
+                <input
+                    id="patientId"
+                    placeholder="PAT-001"
+                    required
+                >
+
+                <label for="patientName">Patient Full Name</label>
+
+                <input
+                    id="patientName"
+                    placeholder="Enter patient name"
+                    required
+                >
+
+                <label for="patientContact">Contact Number</label>
+
+                <input
+                    id="patientContact"
+                    type="tel"
+                    placeholder="Patient contact"
+                >
+
+                <label for="age">Age</label>
+
+                <input
+                    id="age"
+                    type="number"
+                    min="0"
+                    max="120"
+                    required
+                >
+
+                <label for="sex">Sex</label>
+
+                <select id="sex">
+
+                    <option>Female</option>
+                    <option>Male</option>
+                    <option>Other</option>
+
+                </select>
+
+
+                <h2>Symptoms</h2>
+
+                <div class="checks">
+
+                    <label>
+                        <input type="checkbox" value="Difficulty breathing">
+                        Difficulty breathing
+                    </label>
+
+                    <label>
+                        <input type="checkbox" value="Chest pain">
+                        Chest pain
+                    </label>
+
+                    <label>
+                        <input type="checkbox" value="High fever">
+                        High fever
+                    </label>
+
+                    <label>
+                        <input type="checkbox" value="Severe headache">
+                        Severe headache
+                    </label>
+
+                    <label>
+                        <input type="checkbox" value="Severe abdominal pain">
+                        Severe abdominal pain
+                    </label>
+
+                </div>
+
+
+                <h2>Clinical Observations</h2>
+
+                <label for="temperature">
+                    Temperature (°C)
+                </label>
+
+                <input
+                    id="temperature"
+                    type="number"
+                    step="0.1"
+                    placeholder="38.5"
+                >
+
+                <label for="heartRate">
+                    Heart Rate (BPM)
+                </label>
+
+                <input
+                    id="heartRate"
+                    type="number"
+                    placeholder="80"
+                >
+
+            <label for="systolicBP">
+    Systolic Blood Pressure (mmHg)
+</label>
+
+<input
+    id="systolicBP"
+    type="number"
+    placeholder="120"
+>
+
+<label for="diastolicBP">
+    Diastolic Blood Pressure (mmHg)
+</label>
+
+<input
+    id="diastolicBP"
+    type="number"
+    placeholder="80"
+>
+                <label for="oxygen">
+                    Oxygen Saturation (%)
+                </label>
+
+                <input
+                    id="oxygen"
+                    type="number"
+                    placeholder="96"
+                >
+
+                <label for="observations">
+                    Additional Clinical Observations
+                </label>
+
+                <textarea
+                    id="observations"
+                    rows="4"
+                    placeholder="Enter observations..."
+                ></textarea>
+
+
+                <button type="submit">
+                    🤖 Assess Patient
+                </button>
+
+            </form>
+
+            <div id="assessmentResult"></div>
+
+        </section>
+
+
+        <!-- HOSPITALS -->
+
+        <section id="hospitals" class="section">
+
+            <h1>Referral Hospitals</h1>
+
+            <p>
+                Find hospitals according to their available medical services.
+            </p>
+
+            <div class="notice">
+
+                Hospital information is demonstration data.
+                Confirm actual services and referral availability
+                with each hospital.
+
+            </div>
+
+            <label for="hospitalSearch">
+                Search Hospital or Service
+            </label>
+
+            <input
+                id="hospitalSearch"
+                placeholder="Search cardiology, surgery, Kisii..."
+            >
+
+            <div id="hospitalList" class="hospital-grid"></div>
+
+        </section>
+
+
+        <!-- REFERRAL CREATION -->
+
+        <section id="referrals" class="section">
+
+            <h1>Create Patient Referral</h1>
+
+            <div class="card">
+
+                <h2>Patient Assessment Summary</h2>
+
+                <p>
+                    Patient:
+                    <b id="summaryPatient">No assessment</b>
+                </p>
+
+                <p>
+                    Urgency:
+                    <b id="summaryUrgency">—</b>
+                </p>
+
+                <label for="serviceSelect">
+                    Required Medical Service
+                </label>
+
+                <select id="serviceSelect">
+
+                    <option value="">Select required service</option>
+
+                </select>
+
+                <label for="hospitalSelect">
+                    Select Referral Hospital
+                </label>
+
+                <select id="hospitalSelect">
+
+                    <option value="">Select hospital</option>
+
+                </select>
+
+                <button id="createReferral" type="button">
+                    Create and Send Referral
+                </button>
+
+            </div>
+
+            <div id="referralList"></div>
+
+        </section>
+
+
+        <!-- HOSPITAL INBOX -->
+
+        <section id="hospitalInbox" class="section">
+
+            <h1>Receiving Hospital Dashboard</h1>
+
+            <p>
+                View and manage incoming patient referrals.
+            </p>
+
+            <label for="inboxHospital">
+                Select Receiving Hospital
+            </label>
+
+            <select id="inboxHospital"></select>
+
+            <div id="hospitalReferrals"></div>
+
+        </section>
+
+
+        <!-- TRACKING -->
+
+        <section id="tracking" class="section">
+
+            <h1>Referral Tracking</h1>
+
+            <p>Monitor patient referral progress.</p>
+
+            <div id="trackingList"></div>
+
+        </section>
+
+
+        <!-- OFFLINE -->
+
+        <section id="offline" class="section">
+
+            <h1>Offline Referrals</h1>
+
+            <p>Manage referrals awaiting synchronization.</p>
+
+            <div id="offlineList"></div>
+
+            <button id="syncOffline">
+                🔄 Synchronize Pending Referrals
+            </button>
+
+        </section>
+
+
+        <!-- TESTING -->
+
+        <section id="testing" class="section">
+
+            <h1>User Testing</h1>
+
+            <p>Collect feedback from system users.</p>
+
+            <form id="feedbackForm" class="card">
+
+                <label for="testerRole">Tester Role</label>
+
+                <select id="testerRole">
+
+                    <option>Healthcare Worker</option>
+                    <option>Referral Hospital</option>
+                    <option>Administrator</option>
+
+                </select>
+
+                <label for="ease">Ease of Use</label>
+
+                <select id="ease">
+
+                    <option>Very Easy</option>
+                    <option>Easy</option>
+                    <option>Average</option>
+                    <option>Difficult</option>
+
+                </select>
+
+                <label for="feedback">Feedback</label>
+
+                <textarea
+                    id="feedback"
+                    rows="5"
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    Submit Feedback
+                </button>
+
+            </form>
+
+            <div id="feedbackList"></div>
+
+                </section>
+
+        <!-- MANAGE HEALTHCARE WORKERS -->
+
+        <section id="manageWorkers" class="section">
+
+            <h1>Manage Healthcare Workers</h1>
+
+            <p>Register new healthcare workers and assign them to health facilities.</p>
+
+            <div class="card">
+
+                <h2>Register New Healthcare Worker</h2>
+
+                <form id="workerRegistrationForm">
+
+                    <label for="workerFullName">Full Name</label>
+                    <input
+                        id="workerFullName"
+                        type="text"
+                        placeholder="Enter full name"
+                        required
+                    >
+
+                    <label for="workerUsername">Username</label>
+                    <input
+                        id="workerUsername"
+                        type="text"
+                        placeholder="Create username"
+                        required
+                    >
+
+                    <label for="workerPassword">Password</label>
+                    <input
+                        id="workerPassword"
+                        type="password"
+                        minlength="8"
+                        placeholder="Minimum 8 characters"
+                        required
+                    >
+
+                    <label for="workerFacility">Healthcare Facility</label>
+
+                    <select id="workerFacility" required>
+                        <option value="">Select healthcare facility</option>
+                    </select>
+
+                    <button type="submit">
+                        Register Healthcare Worker
+                    </button>
+
+                </form>
+
+                <p id="workerRegistrationMessage"
+                   role="status"
+                   aria-live="polite"></p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<div id="notification"
+     class="notification"
+     role="status"
+     aria-live="polite">
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
